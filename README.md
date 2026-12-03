@@ -43,14 +43,14 @@ Di antara pesanan dengan ulasan, rata-rata skornya **4,29** untuk pesanan tepat 
 
 Notebook menyiapkan 96.456 pesanan dengan informasi tanggal dan tenggat yang lengkap. Fitur model dihitung berdasarkan informasi yang tersedia sebelum barang tiba.
 
-| Fitur | Definisi |
-| --- | --- |
-| `estimated_delivery_days` | Hari penuh dari pembelian hingga estimasi penerimaan |
-| `approval_time` | Jam dari pembelian hingga persetujuan |
-| `seller_deadline_gap` | Hari penuh dari pembelian hingga tenggat pengiriman paling awal di antara item pesanan |
-| `customer_state` | Negara bagian pelanggan, diubah menjadi kolom indikator setelah pembagian data |
-| `is_interstate` | Bernilai benar jika setidaknya satu penjual berada di negara bagian yang berbeda dari pelanggan |
-| `max_distance_km` | Jarak garis lurus terjauh antara pelanggan dan penjual dalam satu pesanan, dalam kilometer |
+| Fitur | Definisi | Alasan pemilihan |
+| --- | --- | --- |
+| `estimated_delivery_days` | Hari penuh dari pembelian hingga estimasi penerimaan | Merepresentasikan waktu yang tersedia untuk memenuhi estimasi |
+| `approval_time` | Durasi dari pembelian hingga persetujuan dalam jam | Merepresentasikan waktu yang digunakan pada tahap persetujuan |
+| `seller_deadline_gap` | Hari penuh dari pembelian hingga tenggat pengiriman paling awal di antara item pesanan | Merepresentasikan alokasi waktu bagi penjual untuk memproses pengiriman |
+| `distance_km` | Jarak geografis maksimum antara pelanggan dan penjual dalam satu pesanan, dalam km | Merepresentasikan jarak pengiriman |
+| `distance_per_day` | `distance_km / estimated_delivery_days`, dalam km/hari | Merepresentasikan tuntutan kecepatan pengiriman relatif terhadap estimasi |
+| `is_interstate` | 1 jika minimal satu penjual berada di negara bagian berbeda dari pelanggan; 0 jika tidak | Merepresentasikan perbedaan wilayah administratif pengiriman |
 
 Setiap awalan kode pos diwakili oleh median lintang dan median bujur. Notebook menghitung jarak dengan rumus Haversine untuk setiap pasangan pesanan–penjual. Sebanyak 480 pesanan memiliki setidaknya satu rute dengan koordinat yang tidak lengkap. Pesanan tersebut tetap masuk ke model dengan nilai `-1` pada `max_distance_km`.
 
