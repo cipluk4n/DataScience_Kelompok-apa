@@ -49,7 +49,7 @@ Notebook menyiapkan 96.456 pesanan dengan informasi tanggal dan tenggat yang len
 | `approval_time` | Jam dari pembelian hingga persetujuan |
 | `seller_deadline_gap` | Hari penuh dari pembelian hingga tenggat pengiriman paling awal di antara item pesanan |
 | `customer_state` | Negara bagian pelanggan, diubah menjadi kolom indikator setelah pembagian data |
-| `interstate` | Bernilai benar jika setidaknya satu penjual berada di negara bagian yang berbeda dari pelanggan |
+| `is_interstate` | Bernilai benar jika setidaknya satu penjual berada di negara bagian yang berbeda dari pelanggan |
 | `max_distance_km` | Jarak garis lurus terjauh antara pelanggan dan penjual dalam satu pesanan, dalam kilometer |
 
 Setiap awalan kode pos diwakili oleh median lintang dan median bujur. Notebook menghitung jarak dengan rumus Haversine untuk setiap pasangan pesanan–penjual. Sebanyak 480 pesanan memiliki setidaknya satu rute dengan koordinat yang tidak lengkap. Pesanan tersebut tetap masuk ke model dengan nilai `-1` pada `max_distance_km`.
