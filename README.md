@@ -48,11 +48,8 @@ Notebook menyiapkan 96.456 pesanan dengan informasi tanggal dan tenggat yang len
 | `estimated_delivery_days` | Hari penuh dari pembelian hingga estimasi penerimaan | Merepresentasikan waktu yang tersedia untuk memenuhi estimasi |
 | `approval_time` | Durasi dari pembelian hingga persetujuan dalam jam | Merepresentasikan waktu yang digunakan pada tahap persetujuan |
 | `seller_deadline_gap` | Hari penuh dari pembelian hingga tenggat pengiriman paling awal di antara item pesanan | Merepresentasikan alokasi waktu bagi penjual untuk memproses pengiriman |
-| `distance_km` | Jarak geografis maksimum antara pelanggan dan penjual dalam satu pesanan, dalam km | Merepresentasikan jarak pengiriman |
 | `distance_per_day` | `distance_km / estimated_delivery_days`, dalam km/hari | Merepresentasikan tuntutan kecepatan pengiriman relatif terhadap estimasi |
 | `is_interstate` | 1 jika minimal satu penjual berada di negara bagian berbeda dari pelanggan; 0 jika tidak | Merepresentasikan perbedaan wilayah administratif pengiriman |
-
-Setiap awalan kode pos diwakili oleh median lintang dan median bujur. Notebook menghitung jarak dengan rumus Haversine untuk setiap pasangan pesanan–penjual. Sebanyak 480 pesanan memiliki setidaknya satu rute dengan koordinat yang tidak lengkap. Pesanan tersebut tetap masuk ke model dengan nilai `-1` pada `max_distance_km`.
 
 Tanggal tiba aktual digunakan untuk membentuk label. Skor ulasan digunakan untuk analisis deskriptif. Data dibagi secara acak menjadi 80% data latih dan 20% data uji dengan `random_state=42`. Random Forest dan XGBoost memberi bobot lebih pada kelas terlambat. Pemilihan parameter menggunakan Grid Search dengan validasi silang tiga fold pada data latih.
 
@@ -60,8 +57,16 @@ Tanggal tiba aktual digunakan untuk membentuk label. Skor ulasan digunakan untuk
 
 | Model                    | F1 terlambat | Precision terlambat | Recall terlambat | Accuracy |
 | ------------------------ | -----------: | ------------------: | ---------------: | -------: |
-| Baseline kelas mayoritas |        0,000 |                0,0% |             0,0% |    93,3% |
-| Random Forest            |        0,206 |               12,4% |            59,9% |    69,2% |
-| XGBoost                  |        0,215 |               12,9% |            64,0% |    68,7% |
+| Baseline kelas mayoritas |        0,000 |                0,0% |             0,0% |    93,4% |
+| Random Forest            |        0,181 |               10,5% |            64,1% |    61,8% |
+| XGBoost                  |        0,188 |               11,1% |            61,6% |    65,0% |
 
-Pada pembagian data uji yang sama, penambahan tiga fitur rute menaikkan F1 kelas terlambat dari **0,155 menjadi 0,206** untuk Random Forest dan dari **0,155 menjadi 0,215** untuk XGBoost. Pada ambang prediksi bawaan, precision XGBoost naik dari 8,7% menjadi 12,9%, sementara recall turun dari 68,5% menjadi 64,0%. Artinya, sekitar 13 dari 100 peringatan XGBoost benar, dan model mendeteksi 64 dari 100 pesanan yang benar-benar terlambat.
+Setelah penambahan fitur geografis dan feature selection, F1 kelas terlambat meningkat dari **0,155 menjadi 0,181** untuk Random Forest dan dari **0,155 menjadi 0,188** untuk XGBoost.
+
+XGBoost memperoleh F1-score, precision, dan accuracy yang lebih tinggi dibandingkan Random Forest. Pada ambang prediksi bawaan, sekitar 11 dari 100 peringatan XGBoost benar, dan model berhasil mendeteksi sekitar 62 dari 100 pesanan yang benar-benar terlambat. Sementara itu, Random Forest memiliki recall lebih tinggi sebesar 64,1%, tetapi menghasilkan proporsi peringatan yang salah lebih besar.
+
+Berdasarkan F1-score kelas terlambat sebagai metrik evaluasi utama, XGBoost menjadi kandidat model terbaik.
+
+Kedua model menunjukkan indikasi overfitting ringan, dengan selisih F1-score antara data latih dan data uji sebesar 0,020 pada Random Forest dan 0,025 pada XGBoost.
+
+Meskipun kedua model berhasil melampaui baseline berdasarkan F1-score kelas terlambat, precision yang masih rendah menunjukkan bahwa model belum mampu membedakan pesanan terlambat dan tepat waktu secara optimal. Oleh karena itu, hasil prediksi lebih sesuai digunakan sebagai pendukung peninjauan pesanan berisiko daripada sebagai dasar pengiriman notifikasi otomatis kepada pelanggan.
