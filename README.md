@@ -11,6 +11,16 @@ Proyek Data Science · Kelompok Apa (56)
 
 Proyek ini menganalisis hubungan ketepatan pengiriman dengan skor ulasan pelanggan dan memprediksi risiko keterlambatan pesanan di marketplace Olist. Notebook utama mengikuti alur CRISP-DM dari Business Understanding hingga Evaluation. [Buka notebook analisis](olist_crisp_dm_2.ipynb)
 
+## Langkah Running Program
+1. Clone repository:
+    ```
+    git clone https://github.com/cipluk4n/DataScience_Kelompok-apa
+    ```
+2. Buka file olist_crisp_dm_2.ipynb:
+    ```
+    code olist_crisp_dm_2.ipynb
+    ```  
+
 ## Business Understanding
 
 Pengelola marketplace, tim operasional, dan mitra logistik dapat memakai hasil analisis untuk memahami pengalaman pelanggan dan memprioritaskan peninjauan pesanan berisiko. Proyek menjawab dua pertanyaan.
