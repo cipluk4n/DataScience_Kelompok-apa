@@ -1,7 +1,5 @@
 # Prediksi Keterlambatan Pengiriman dan Analisis Skor Ulasan Pelanggan Olist
 
-# Prediksi Keterlambatan Pengiriman dan Analisis Skor Ulasan Pelanggan Olist
-
 Proyek Data Science · Kelompok Apa (56)
 
 | NIM | Nama | Kelas Praktikum | Kelas Teori |
@@ -15,42 +13,17 @@ Proyek ini menganalisis hubungan ketepatan pengiriman dengan skor ulasan pelangg
 
 [Buka notebook analisis](olist_crisp_dm_2.ipynb)
 
-## Langkah Running Program
 
-1. Clone repository:
+## Panduan Singkat Menjalankan Notebook
 
-   ```bash
-   git clone https://github.com/cipluk4n/DataScience_Kelompok-apa.git
-   cd DataScience_Kelompok-apa
-   ```
+1. Unduh atau clone repository GitHub proyek.
+2. Pastikan folder `dataset/` beserta file CSV tetap berada pada direktori proyek.
+3. Instal library yang diperlukan, yaitu pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, dan XGBoost.
+4. Buka file `olist_crisp_dm_2.ipynb` menggunakan Jupyter Notebook, Visual Studio Code, atau Google Colab.
+5. Jalankan seluruh cell secara berurutan menggunakan fitur Run All untuk memperoleh hasil analisis, pemodelan, dan evaluasi.
 
-2. Unduh [dataset Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) dan tempatkan file CSV pada folder `dataset/`.
+Dataset sudah tersedia dalam repository sehingga tidak perlu diunduh secara terpisah. Apabila menggunakan Google Colab, sesuaikan lokasi dataset dengan lingkungan penyimpanan yang digunakan.
 
-3. Instal library yang diperlukan:
-
-   ```bash
-   pip install pandas numpy matplotlib seaborn scikit-learn xgboost jupyter
-   ```
-
-4. Buka notebook:
-
-   ```bash
-   jupyter notebook olist_crisp_dm_2.ipynb
-   ```
-
-5. Jalankan seluruh cell secara berurutan menggunakan fitur Run All.
-
-Notebook juga dapat dijalankan menggunakan VS Code atau Google Colab dengan menyesuaikan lokasi dataset.
-
-## Langkah Running Program
-1. Clone repository:
-    ```
-    git clone https://github.com/cipluk4n/DataScience_Kelompok-apa
-    ```
-2. Buka file olist_crisp_dm_2.ipynb:
-    ```
-    code olist_crisp_dm_2.ipynb
-    ```  
 
 ## Business Understanding
 
@@ -102,7 +75,7 @@ Notebook menyiapkan data pemodelan melalui beberapa tahapan pembersihan dan reka
 
 Satu pesanan dengan nilai `seller_deadline_gap` sebesar 1.052 hari dikeluarkan dari data pemodelan karena memiliki nilai ekstrem. Setelah penghapusan, nilai maksimum fitur tersebut menjadi 97 hari.
 
-Data geolocation disaring menggunakan rentang latitude -34 hingga 6 dan longitude -74 hingga -32. Sebanyak 31 catatan koordinat berada di luar batas tersebut dan dikeluarkan. Koordinat kemudian diagregasi menggunakan median berdasarkan awalan kode pos sehingga menghasilkan 19.011 pasangan koordinat.
+Data geolocation disaring menggunakan rentang latitude -34 hingga 6 dan longitude -74 hingga -32. Sebanyak 31 catatan koordinat berada di luar batas tersebut dan dikeluarkan. Koordinat kemudian diagregasi menggunakan median latitude dan longitude berdasarkan awalan kode pos sehingga menghasilkan 19.011 awalan kode pos unik.
 
 Jarak antara pelanggan dan penjual dihitung menggunakan metode Haversine dengan mengambil jarak maksimum per pesanan. Sebanyak 477 pesanan tanpa hasil perhitungan jarak dikeluarkan sehingga diperoleh **95.978 pesanan** untuk pemodelan.
 
